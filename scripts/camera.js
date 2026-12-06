@@ -134,7 +134,7 @@ class Camera {
     mouseMoveCamera(clientX, clientY) {
         if (this.stop || ! this.controller.left_click)
             return;
-        
+        console.log({clientX, clientY})
         let cursorPos = vec2.fromValues(clientX, clientY);
 
         // Définie l'emplacement initial du curseur avant le deplacement

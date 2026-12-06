@@ -131,3 +131,20 @@ function render(ms) {
 }; 
 
 requestAnimationFrame(render);
+(()=>{
+    const rect = canvas.getBoundingClientRect();
+
+    console.log({
+        windowWidth: window.innerWidth,
+        windowHeight: window.innerHeight,
+
+        canvasWidth: canvas.width,
+        canvasHeight: canvas.height,
+
+        canvasCSSWidth: rect.width,
+        canvasCSSHeight: rect.height,
+
+        canvasLeft: rect.left,
+        canvasTop: rect.top
+    });
+})()
