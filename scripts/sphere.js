@@ -216,9 +216,9 @@ class Sphere {
             
             const areaErrRatio = area < optimumArea ? area/optimumArea : optimumArea/area // Rapport de l'erreur entre l'air optimum théorique et l'aire calculé. 
 
-            this.colors.push(1-areaErrRatio, 0, areaErrRatio, 0); 
-            this.colors.push(1-areaErrRatio, 0, areaErrRatio, 0); 
-            this.colors.push(1-areaErrRatio, 0, areaErrRatio, 0); 
+            this.colors.push(1-areaErrRatio, 0, areaErrRatio, 1); // R G B A 
+            this.colors.push(1-areaErrRatio, 0, areaErrRatio, 1); 
+            this.colors.push(1-areaErrRatio, 0, areaErrRatio, 1); 
         }
     } 
     /**
@@ -330,9 +330,8 @@ class Sphere {
         gl.bufferData(gl.ELEMENT_ARRAY_BUFFER, new Uint16Array(this.indices), gl.STATIC_DRAW);
  
 
-        // this.initColorBuffer(gl, program); 
         this.colorBuffer = this.initFloatBuffer(gl, program, this.colors, "vColor");
-        const singleColorBuffer = Array(this.colors.length).fill([0.8, 0.8, 0, 1]).flat();
+        const singleColorBuffer = Array(this.colors.length).fill([0.8, 0.8, 0, 1]).flat(); 
         this.singleColorBuffer = this.initFloatBuffer(gl, program, singleColorBuffer, "vColor");
     }
 
@@ -371,7 +370,7 @@ class Sphere {
             elementSize, // Number of elements per attribute
             gl.FLOAT, // Type of elements
             false, // Normalize?
-            0, // 3 * Float32Array.BYTES_PER_ELEMENT, // Size of an individual vertex (by default num of el * sizeof(type))
+            0, // elementSize * Float32Array.BYTES_PER_ELEMENT -> Size of an individual vertex (by default num of el * sizeof(type))
             0 // Offset from the beginning of a single vertex to this attribute
         ); 
         gl.enableVertexAttribArray(buffer.attribLocation);  
