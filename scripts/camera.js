@@ -93,11 +93,11 @@ class Camera {
         }
 
         // Configuration des events
-        window.addEventListener("keyup"    , keyEvtHandler(false));
-        window.addEventListener("keydown"  , keyEvtHandler(true));
-        window.addEventListener("mousedown", mouseEvtHandler(true));
-        window.addEventListener("mouseup"  , mouseEvtHandler(false));
-        window.addEventListener("mousemove", (event) => {
+        // window.addEventListener("keyup"    , keyEvtHandler(false));
+        // window.addEventListener("keydown"  , keyEvtHandler(true));
+        canvas.addEventListener("mousedown", mouseEvtHandler(true));
+        canvas.addEventListener("mouseup"  , mouseEvtHandler(false));
+        canvas.addEventListener("mousemove", (event) => {
             this.mouseMoveCamera(event.clientX, event.clientY);         
             // event.preventDefault();
         });
