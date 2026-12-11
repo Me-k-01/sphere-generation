@@ -40,29 +40,33 @@
 			}
 		</script>
 
-		<link rel="stylesheet" href="style.css">
+		<link rel="stylesheet" href="index.css">
+		<link rel="stylesheet" href="interface.css">
 	</head>
 	<body>
 		<canvas id="canvas" width="800" height="600">
 			Your browser does not support HTML5
 		</canvas> 
-		<div class="controllers">
+		<div class="user-interface">
    
-			<div class="group yellow">
+			<div class="group yellow"> 
+			<div class="sliders">
 				<h2>Sphere parameters</h2>
-				<div class="sliders">
-					<div>
-						<input type="range" id="slider-n" name="N" value="40" min="4" max="100" step="1" autocomplete="off" />
-						<input type="number" id="input-n" name="N" value="40" min="4" max="100" step="1" autocomplete="off" />
-						<div><input type="checkbox" name="toggle_point_preview" id="toggle_point_preview" checked autocomplete="off" > 
-							Toggle point preview
-						</div>
-						<div><input type="checkbox" name="toggle_camera_rotation" id="toggle_camera_rotation" checked autocomplete="off" > 
-							Toggle rotation
-						</div>
-						<!-- <div><input type="checkbox" name="toggle_triangle_coloring" id="toggle_triangle_coloring" autocomplete="off" > 
-							Toggle triangle area coloring
-						</div> -->
+					<input type="range" id="slider-n" name="N" value="40" min="4" max="100" step="1" autocomplete="off" />
+					<input type="number" id="input-n" name="N" value="40" min="4" max="100" step="1" autocomplete="off" />
+					<div><input type="checkbox" name="toggle_point_preview" id="toggle_point_preview" checked autocomplete="off" > 
+						Toggle point preview
+					</div>
+					<div><input type="checkbox" name="toggle_camera_rotation" id="toggle_camera_rotation" checked autocomplete="off" > 
+						Toggle rotation
+					</div>
+					<!-- <div><input type="checkbox" name="toggle_triangle_coloring" id="toggle_triangle_coloring" autocomplete="off" > 
+						Toggle triangle area coloring
+					</div> -->
+				</div>
+			</div>
+			<div class="group red">
+				<h2>Simulate Repulsion</h2>
 						<div><button id="button-simulate-repulsion">Simulate repulsion</button></div>
 					</div> 
 				</div>
